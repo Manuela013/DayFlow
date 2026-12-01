@@ -11,26 +11,16 @@ body{font-family:Inter,Arial,sans-serif;background:var(--bg);color:var(--ink);mi
 button,input,select,textarea{font:inherit}
 button{cursor:pointer;border:0}
 .app{min-height:100vh}
-.sidebar{position:fixed;inset:0 auto 0 0;width:238px;background:var(--paper);border-right:1px solid var(--line);padding:28px 17px;display:flex;flex-direction:column;z-index:5}
+.sidebar{position:fixed;inset:0 auto 0 0;width:238px;background:var(--paper);border-right:1px solid var(--line);padding:28px 17px;display:flex;flex-direction:column;z-index:5;height:100vh;height:100dvh;overflow:hidden}
+.nav{flex:1;min-height:0;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;padding-bottom:20px;scrollbar-width:thin;scrollbar-color:#c5cfb9 transparent}
+.nav::-webkit-scrollbar{width:5px}
+.nav::-webkit-scrollbar-thumb{background:#c5cfb9;border-radius:10px}
 .logo{font-size:23px;font-weight:900;letter-spacing:2px}
 .logo span{color:var(--green)}
 .tagline{font-size:9px;letter-spacing:2px;color:var(--muted);margin:6px 0 34px}
 .nav-label{font-size:9px;letter-spacing:1.7px;color:#a1a397;margin:18px 10px 8px}
 .nav button{width:100%;padding:11px 12px;text-align:left;background:transparent;color:#74796f;border-radius:9px;margin:2px 0;font-size:12px;display:flex;align-items:center;gap:12px}
-.nav button:hover,.nav button.active
-  .nav{
-  flex:1;
-  min-height:0;
-  overflow-y:auto;
-  overflow-x:hidden;
-  padding-bottom:15px;
-  scrollbar-width:thin;
-  scrollbar-color:#c5cfb9 transparent;
-}
-
-.sidebar{
-  overflow-y:auto;
-}{background:var(--pale);color:#46513f;font-weight:700}
+.nav button:hover,.nav button.active{background:var(--pale);color:#46513f;font-weight:700}
 .ico{width:18px;text-align:center;font-size:16px}
 .side-note{margin-top:auto;background:var(--bg);padding:14px;border-radius:12px;font-size:11px;line-height:1.6}
 .side-note span{display:block;color:var(--muted)}
@@ -74,7 +64,6 @@ h3{font-size:13px}
 .empty{text-align:center;color:var(--muted);font-size:12px;padding:20px 0}
 .btn{background:var(--green);color:white;border-radius:9px;padding:10px 15px;font-size:11px;font-weight:700}
 .btn:hover{filter:brightness(.95)}
-.btn:disabled,.btn-light:disabled{opacity:.45;cursor:not-allowed}
 .btn-light{background:var(--pale);color:#4f5b47;border-radius:9px;padding:10px 13px;font-size:11px}
 .btn-danger{background:#f5e8e3;color:#986354}
 .icon-btn{background:transparent;color:#a2a397;font-size:17px;padding:4px 7px}
@@ -104,6 +93,7 @@ h3{font-size:13px}
 .achievement p{font-size:10px;color:var(--muted);margin-top:5px}
 .locked{opacity:.4;filter:grayscale(1)}
 hr{border:0;border-top:1px solid var(--line);margin:17px 0}
+.mobile-title{display:none}
 .challenge{border:1px solid var(--line);border-radius:12px;padding:16px;margin:10px 0}
 .challenge h3{margin-bottom:6px}
 .challenge p{font-size:11px;color:var(--muted);margin:7px 0}
@@ -112,7 +102,7 @@ hr{border:0;border-top:1px solid var(--line);margin:17px 0}
 .shop-item:last-child{border:0}
 .shop-icon{font-size:25px;width:38px;text-align:center}
 .shop-item button:disabled{opacity:.45;cursor:not-allowed}
-.mobile-title{display:none}
+
 @media(max-width:900px){
 .sidebar{width:200px}
 .main{margin-left:200px}
@@ -120,9 +110,9 @@ hr{border:0;border-top:1px solid var(--line);margin:17px 0}
 .stats-grid{grid-template-columns:repeat(2,1fr)}
 }
 @media(max-width:650px){
-.sidebar{inset:auto 0 0;width:100%;height:auto;padding:7px;background:#fff;border:0;border-top:1px solid var(--line)}
+.sidebar{inset:auto 0 0;width:100%;height:auto;max-height:80px;padding:7px;background:#fff;border:0;border-top:1px solid var(--line);overflow:visible}
+.nav{flex:initial;min-height:auto;overflow-y:hidden;overflow-x:auto;display:flex;justify-content:space-around;padding-bottom:0;scrollbar-width:none}
 .logo,.tagline,.nav-label,.side-note{display:none}
-.nav{display:flex;justify-content:space-around;overflow-x:auto}
 .nav button{width:auto;min-width:55px;padding:7px 5px;margin:0;display:flex;flex-direction:column;gap:3px;font-size:9px}
 .ico{font-size:16px}
 .main{margin:0;padding-bottom:68px}
@@ -164,20 +154,11 @@ h1{font-size:24px}
 </aside>
 
 <main class="main">
-<header class="topbar">
-<small id="topDate"></small>
-<span class="xp" id="topXP">✦ 0 XP</span>
-</header>
+<header class="topbar"><small id="topDate"></small><span class="xp" id="topXP">✦ 0 XP</span></header>
 <div class="content">
 
 <section class="page active" id="page-dashboard">
-<div class="page-head">
-<div>
-<div class="eyebrow">YOUR PERSONAL SPACE</div>
-<h1>Seu dia, no seu ritmo.</h1>
-<p class="subtitle">Organize sua vida e avance um passo de cada vez.</p>
-</div>
-</div>
+<div class="page-head"><div><div class="eyebrow">YOUR PERSONAL SPACE</div><h1>Seu dia, no seu ritmo.</h1><p class="subtitle">Organize sua vida e avance um passo de cada vez.</p></div></div>
 <div class="grid stats-grid">
 <div class="card"><div class="stat-label">Tarefas concluídas</div><div class="stat-value" id="dashTasks">0/0</div><div class="stat-foot">Tarefas realizadas</div></div>
 <div class="card"><div class="stat-label">Hábitos de hoje</div><div class="stat-value" id="dashHabits">0/0</div><div class="stat-foot">Hábitos realizados</div></div>
@@ -411,13 +392,6 @@ if(cls)n.className=cls;
 return n;
 }
 
-function removeBtn(fn){
-const b=el('button','×','icon-btn');
-b.title='Excluir';
-b.onclick=fn;
-return b;
-}
-
 function row(list,nodes){
 const r=document.createElement('div');
 r.className='item';
@@ -428,6 +402,13 @@ list.appendChild(r);
 function empty(list,msg){
 list.innerHTML='';
 list.appendChild(el('div',msg,'empty'));
+}
+
+function removeBtn(fn){
+const b=el('button','×','icon-btn');
+b.title='Excluir';
+b.onclick=fn;
+return b;
 }
 
 function toggleTask(id){
