@@ -11,10 +11,7 @@ body{font-family:Inter,Arial,sans-serif;background:var(--bg);color:var(--ink);mi
 button,input,select,textarea{font:inherit}
 button{cursor:pointer;border:0}
 .app{min-height:100vh}
-.sidebar{position:fixed;inset:0 auto 0 0;width:238px;background:var(--paper);border-right:1px solid var(--line);padding:28px 17px;display:flex;flex-direction:column;z-index:5;height:100vh;height:100dvh;overflow:hidden}
-.nav{flex:1;min-height:0;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;padding-bottom:20px;scrollbar-width:thin;scrollbar-color:#c5cfb9 transparent}
-.nav::-webkit-scrollbar{width:5px}
-.nav::-webkit-scrollbar-thumb{background:#c5cfb9;border-radius:10px}
+.sidebar{position:fixed;inset:0 auto 0 0;width:238px;background:var(--paper);border-right:1px solid var(--line);padding:28px 17px;display:flex;flex-direction:column;z-index:5}
 .logo{font-size:23px;font-weight:900;letter-spacing:2px}
 .logo span{color:var(--green)}
 .tagline{font-size:9px;letter-spacing:2px;color:var(--muted);margin:6px 0 34px}
@@ -94,14 +91,6 @@ h3{font-size:13px}
 .locked{opacity:.4;filter:grayscale(1)}
 hr{border:0;border-top:1px solid var(--line);margin:17px 0}
 .mobile-title{display:none}
-.challenge{border:1px solid var(--line);border-radius:12px;padding:16px;margin:10px 0}
-.challenge h3{margin-bottom:6px}
-.challenge p{font-size:11px;color:var(--muted);margin:7px 0}
-.coin{color:#9a783d;font-weight:800}
-.shop-item{display:flex;align-items:center;gap:12px;padding:14px 0;border-bottom:1px solid var(--line)}
-.shop-item:last-child{border:0}
-.shop-icon{font-size:25px;width:38px;text-align:center}
-.shop-item button:disabled{opacity:.45;cursor:not-allowed}
 
 @media(max-width:900px){
 .sidebar{width:200px}
@@ -110,9 +99,9 @@ hr{border:0;border-top:1px solid var(--line);margin:17px 0}
 .stats-grid{grid-template-columns:repeat(2,1fr)}
 }
 @media(max-width:650px){
-.sidebar{inset:auto 0 0;width:100%;height:auto;max-height:80px;padding:7px;background:#fff;border:0;border-top:1px solid var(--line);overflow:visible}
-.nav{flex:initial;min-height:auto;overflow-y:hidden;overflow-x:auto;display:flex;justify-content:space-around;padding-bottom:0;scrollbar-width:none}
+.sidebar{inset:auto 0 0;width:100%;height:auto;padding:7px;background:#fff;border:0;border-top:1px solid var(--line)}
 .logo,.tagline,.nav-label,.side-note{display:none}
+.nav{display:flex;justify-content:space-around;overflow-x:auto}
 .nav button{width:auto;min-width:55px;padding:7px 5px;margin:0;display:flex;flex-direction:column;gap:3px;font-size:9px}
 .ico{font-size:16px}
 .main{margin:0;padding-bottom:68px}
@@ -124,6 +113,26 @@ h1{font-size:24px}
 .card{padding:16px}
 .page-head{margin-bottom:18px}
 .cal-cell{min-height:49px;padding:5px}
+}
+
+body[data-theme="lavender"]{--bg:#f6f2fa;--green:#8976a8;--pale:#ece5f4;--ink:#393342;--line:#e9e2ef}
+body[data-theme="blue"]{--bg:#f1f5f8;--green:#6f899d;--pale:#e1ebf1;--ink:#303c43;--line:#dfe7eb}
+body[data-theme="rose"]{--bg:#faf3f1;--green:#ad817e;--pale:#f1e4e1;--ink:#453735;--line:#eee2df}
+.profile-head{display:flex;align-items:center;gap:16px;margin-bottom:22px}
+.profile-avatar{width:76px;height:76px;border-radius:50%;background:var(--pale);color:var(--green);display:grid;place-items:center;font-size:30px;font-weight:800;overflow:hidden;flex-shrink:0}
+.profile-avatar img{width:100%;height:100%;object-fit:cover}
+.profile-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:18px 0}
+.profile-stat{background:var(--bg);padding:14px;border-radius:10px}
+.profile-stat strong{display:block;font-size:21px;margin-bottom:4px}
+.profile-stat span{font-size:10px;color:var(--muted)}
+.theme-options{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px}
+.theme-option{border:2px solid var(--line);background:var(--paper);padding:9px 12px;border-radius:9px;font-size:11px;color:var(--ink)}
+.theme-option.active{border-color:var(--green);background:var(--pale)}
+.title-chip{display:inline-block;padding:7px 10px;margin:4px;border-radius:20px;background:var(--pale);color:var(--green);font-size:11px}
+@media(max-width:650px){
+.profile-stats{grid-template-columns:repeat(3,minmax(0,1fr))}
+.profile-stat{padding:10px}
+.profile-stat strong{font-size:17px}
 }
 </style>
 </head>
@@ -140,13 +149,12 @@ h1{font-size:24px}
 <button data-page="calendar"><span class="ico">▦</span>Calendário</button>
 <button data-page="routine"><span class="ico">☀</span>Rotina</button>
 <div class="nav-label">PERSONAL</div>
+<button data-page="profile"><span class="ico">☺</span>Perfil</button>
 <button data-page="study"><span class="ico">▤</span>Estudos</button>
 <button data-page="projects"><span class="ico">◇</span>Projetos</button>
 <button data-page="goals"><span class="ico">◎</span>Metas</button>
 <div class="nav-label">PROGRESS</div>
 <button data-page="achievements"><span class="ico">✧</span>Conquistas</button>
-<button data-page="challenges"><span class="ico">⚡</span>Desafios</button>
-<button data-page="shop"><span class="ico">🪙</span>Loja</button>
 <button data-page="stats"><span class="ico">▥</span>Estatísticas</button>
 <button data-page="settings"><span class="ico">⚙</span>Config.</button>
 </nav>
@@ -154,11 +162,20 @@ h1{font-size:24px}
 </aside>
 
 <main class="main">
-<header class="topbar"><small id="topDate"></small><span class="xp" id="topXP">✦ 0 XP</span></header>
+<header class="topbar">
+<small id="topDate"></small>
+<span class="xp" id="topXP">✦ 0 XP</span>
+</header>
 <div class="content">
 
 <section class="page active" id="page-dashboard">
-<div class="page-head"><div><div class="eyebrow">YOUR PERSONAL SPACE</div><h1>Seu dia, no seu ritmo.</h1><p class="subtitle">Organize sua vida e avance um passo de cada vez.</p></div></div>
+<div class="page-head">
+<div>
+<div class="eyebrow">YOUR PERSONAL SPACE</div>
+<h1>Seu dia, no seu ritmo.</h1>
+<p class="subtitle">Organize sua vida e avance um passo de cada vez.</p>
+</div>
+</div>
 <div class="grid stats-grid">
 <div class="card"><div class="stat-label">Tarefas concluídas</div><div class="stat-value" id="dashTasks">0/0</div><div class="stat-foot">Tarefas realizadas</div></div>
 <div class="card"><div class="stat-label">Hábitos de hoje</div><div class="stat-value" id="dashHabits">0/0</div><div class="stat-foot">Hábitos realizados</div></div>
@@ -173,8 +190,14 @@ h1{font-size:24px}
 <p id="nextLevel" style="margin:8px 0 0">0 / 100 XP para o próximo nível</p>
 </div>
 <div class="grid dashboard-grid">
-<div class="card"><div class="card-head"><h2>Minhas tarefas</h2><button class="btn-light" onclick="showPage('tasks')">Ver todas</button></div><div class="list" id="dashTaskList"></div></div>
-<div class="card"><div class="card-head"><h2>Hábitos de hoje</h2><button class="btn-light" onclick="showPage('habits')">Ver todos</button></div><div class="list" id="dashHabitList"></div></div>
+<div class="card">
+<div class="card-head"><h2>Minhas tarefas</h2><button class="btn-light" onclick="showPage('tasks')">Ver todas</button></div>
+<div class="list" id="dashTaskList"></div>
+</div>
+<div class="card">
+<div class="card-head"><h2>Hábitos de hoje</h2><button class="btn-light" onclick="showPage('habits')">Ver todos</button></div>
+<div class="list" id="dashHabitList"></div>
+</div>
 </div>
 </section>
 
@@ -197,7 +220,10 @@ h1{font-size:24px}
 <div class="page-head"><div><div class="eyebrow">BUILD YOUR ROUTINE</div><h1>Hábitos</h1><p class="subtitle">Pequenas ações repetidas fazem diferença.</p></div></div>
 <div class="card">
 <h2>Novo hábito</h2>
-<form class="form-row" id="habitForm"><input class="field grow" id="habitName" placeholder="Ex.: Ler 15 minutos" required><button class="btn">Adicionar hábito</button></form>
+<form class="form-row" id="habitForm">
+<input class="field grow" id="habitName" placeholder="Ex.: Ler 15 minutos" required>
+<button class="btn">Adicionar hábito</button>
+</form>
 <div class="card-head"><h2>Hábitos diários</h2><span class="badge" id="habitCount">0 hábitos</span></div>
 <div class="list" id="habitList"></div>
 </div>
@@ -221,7 +247,11 @@ h1{font-size:24px}
 <div class="page-head"><div><div class="eyebrow">DAILY FLOW</div><h1>Minha rotina</h1><p class="subtitle">Organize suas atividades por horário.</p></div></div>
 <div class="card">
 <h2>Adicionar atividade</h2>
-<form class="form-row" id="routineForm"><input class="field" id="routineTime" type="time" required><input class="field grow" id="routineName" placeholder="Atividade..." required><button class="btn">Adicionar</button></form>
+<form class="form-row" id="routineForm">
+<input class="field" id="routineTime" type="time" required>
+<input class="field grow" id="routineName" placeholder="Atividade..." required>
+<button class="btn">Adicionar</button>
+</form>
 <div class="list" id="routineList"></div>
 </div>
 </section>
@@ -238,16 +268,26 @@ h1{font-size:24px}
 </form>
 <p class="note" style="margin-top:12px">Cada sessão registrada concede XP de acordo com o tempo dedicado.</p>
 </div>
-<div class="card"><div class="stat-label">TEMPO TOTAL REGISTRADO</div><div class="stat-value" id="studyTotal">0h</div><p class="note">Seu tempo de aprendizagem acumulado.</p></div>
+<div class="card">
+<div class="stat-label">TEMPO TOTAL REGISTRADO</div>
+<div class="stat-value" id="studyTotal">0h</div>
+<p class="note">Seu tempo de aprendizagem acumulado.</p>
 </div>
-<div class="card" style="margin-top:16px"><h2>Histórico de estudos</h2><div class="list" id="studyList"></div></div>
+</div>
+<div class="card" style="margin-top:16px">
+<h2>Histórico de estudos</h2>
+<div class="list" id="studyList"></div>
+</div>
 </section>
 
 <section class="page" id="page-projects">
 <div class="page-head"><div><div class="eyebrow">MAKE IT HAPPEN</div><h1>Projetos</h1><p class="subtitle">Acompanhe suas ideias do começo ao fim.</p></div></div>
 <div class="card">
 <h2>Novo projeto</h2>
-<form class="form-row" id="projectForm"><input class="field grow" id="projectName" placeholder="Nome do projeto" required><button class="btn">Criar projeto</button></form>
+<form class="form-row" id="projectForm">
+<input class="field grow" id="projectName" placeholder="Nome do projeto" required>
+<button class="btn">Criar projeto</button>
+</form>
 <div class="grid two-col" id="projectList"></div>
 </div>
 </section>
@@ -256,7 +296,11 @@ h1{font-size:24px}
 <div class="page-head"><div><div class="eyebrow">DREAM AND PLAN</div><h1>Metas</h1><p class="subtitle">Defina objetivos e acompanhe seu progresso.</p></div></div>
 <div class="card">
 <h2>Nova meta</h2>
-<form class="form-row" id="goalForm"><input class="field grow" id="goalName" placeholder="Qual é sua meta?" required><input class="field" id="goalDate" type="date"><button class="btn">Adicionar meta</button></form>
+<form class="form-row" id="goalForm">
+<input class="field grow" id="goalName" placeholder="Qual é sua meta?" required>
+<input class="field" id="goalDate" type="date">
+<button class="btn">Adicionar meta</button>
+</form>
 <div class="list" id="goalList"></div>
 </div>
 </section>
@@ -264,28 +308,6 @@ h1{font-size:24px}
 <section class="page" id="page-achievements">
 <div class="page-head"><div><div class="eyebrow">KEEP GOING</div><h1>Conquistas</h1><p class="subtitle">Marcos alcançados durante sua jornada.</p></div></div>
 <div class="grid three-col" id="achievementList"></div>
-</section>
-
-<section class="page" id="page-challenges">
-<div class="page-head"><div><div class="eyebrow">DAILY QUESTS</div><h1>Desafios diários</h1><p class="subtitle">Pequenas missões para movimentar seu dia. As missões mudam diariamente.</p></div></div>
-<div class="grid stats-grid">
-<div class="card"><div class="stat-label">MOEDAS DISPONÍVEIS</div><div class="stat-value coin" id="coinBalance">0</div><div class="stat-foot">Ganhe moedas realizando atividades.</div></div>
-<div class="card"><div class="stat-label">DESAFIOS DE HOJE</div><div class="stat-value" id="challengeCount">0/3</div><div class="stat-foot">Complete e resgate suas recompensas.</div></div>
-<div class="card"><div class="stat-label">SEQUÊNCIA</div><div class="stat-value" id="streakCount">0 🔥</div><div class="stat-foot">Dias seguidos com alguma atividade.</div></div>
-<div class="card"><div class="stat-label">RECOMPENSA</div><div class="stat-value">+25 XP</div><div class="stat-foot">E +15 moedas por desafio.</div></div>
-</div>
-<div class="card">
-<div class="card-head"><h2>Missões de hoje</h2><span class="badge" id="challengeDate"></span></div>
-<div id="challengeList"></div>
-</div>
-</section>
-
-<section class="page" id="page-shop">
-<div class="page-head"><div><div class="eyebrow">REWARD STORE</div><h1>Loja de recompensas</h1><p class="subtitle">Use suas moedas para desbloquear títulos e itens decorativos no DAYFLOW.</p></div></div>
-<div class="card">
-<div class="card-head"><h2>Minha carteira</h2><span class="coin" id="shopCoins">🪙 0 moedas</span></div>
-<div id="shopList"></div>
-</div>
 </section>
 
 <section class="page" id="page-stats">
@@ -299,9 +321,46 @@ h1{font-size:24px}
 <div class="card"><h2>Resumo das atividades</h2><div class="chart" id="statsChart"></div></div>
 </section>
 
+<section class="page" id="page-profile">
+<div class="page-head"><div><div class="eyebrow">YOUR SPACE</div><h1>Meu perfil</h1><p class="subtitle">Seu espaço pessoal e seu progresso no DAYFLOW.</p></div></div>
+<div class="card">
+<div class="profile-head">
+<div class="profile-avatar" id="profileAvatar">☺</div>
+<div><h2 id="profileDisplayName" style="margin:0 0 5px">Meu perfil</h2><p class="note" id="profileLevel">Nível 1 · Iniciante</p></div>
+</div>
+<form id="profileForm">
+<label class="note" for="profileName">Nome de exibição</label>
+<input class="field full" id="profileName" maxlength="35" placeholder="Como quer ser chamada?" style="width:100%;margin:7px 0 13px">
+<label class="note" for="profilePhoto">Foto de perfil (opcional)</label>
+<input class="field full" id="profilePhoto" type="file" accept="image/*" style="width:100%;margin:7px 0 13px">
+<button class="btn" type="submit">Salvar perfil</button>
+</form>
+<p class="note" style="margin-top:10px">A foto fica salva neste navegador. Escolha uma imagem de até 700 KB.</p>
+</div>
+<div class="card" style="margin-top:16px">
+<h2>Meu progresso</h2>
+<div class="profile-stats">
+<div class="profile-stat"><strong id="profileXP">0</strong><span>XP acumulados</span></div>
+<div class="profile-stat"><strong id="profileTasks">0</strong><span>Tarefas concluídas</span></div>
+<div class="profile-stat"><strong id="profileHabits">0</strong><span>Hábitos cadastrados</span></div>
+</div>
+<h3 style="margin:14px 0 8px">Títulos</h3>
+<div id="profileTitles"></div>
+</div>
+</section>
+
 <section class="page" id="page-settings">
 <div class="page-head"><div><div class="eyebrow">MAKE IT YOURS</div><h1>Configurações</h1><p class="subtitle">Gerencie seus dados e suas preferências.</p></div></div>
 <div class="card">
+<h2>Aparência</h2>
+<p class="note">Escolha a combinação de cores do seu DAYFLOW.</p>
+<div class="theme-options" id="themeOptions">
+<button type="button" class="theme-option" data-theme-choice="natural">Natural</button>
+<button type="button" class="theme-option" data-theme-choice="lavender">Lavanda</button>
+<button type="button" class="theme-option" data-theme-choice="blue">Azul</button>
+<button type="button" class="theme-option" data-theme-choice="rose">Rosé</button>
+</div>
+<hr>
 <h2>Backup dos seus dados</h2>
 <p class="note" style="margin-bottom:14px">Exporte seus dados para guardar uma cópia ou importe um backup anterior.</p>
 <div class="form-row">
@@ -321,95 +380,36 @@ h1{font-size:24px}
 
 <script>
 'use strict';
-
 const $=id=>document.getElementById(id);
-const dateKey=d=>{
-const x=new Date(d);
-return [x.getFullYear(),String(x.getMonth()+1).padStart(2,'0'),String(x.getDate()).padStart(2,'0')].join('-');
-};
+const dateKey=d=>{const x=new Date(d);return [x.getFullYear(),String(x.getMonth()+1).padStart(2,'0'),String(x.getDate()).padStart(2,'0')].join('-')};
 const today=()=>dateKey(new Date());
 const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
-
-const defaults={
-tasks:[],habits:[],routine:[],studies:[],projects:[],goals:[],
-xp:0,coins:0,claimedChallenges:[],inventory:[],streak:0,lastActive:''
-};
-
+const defaults={tasks:[],habits:[],routine:[],studies:[],projects:[],goals:[],xp:0,profile:{name:'',photo:''},theme:'natural'};
 let data;
 try{
 const saved=JSON.parse(localStorage.getItem('dayflow_data')||'{}');
 data={...defaults,...saved};
-for(const k of Object.keys(defaults)){
-if(Array.isArray(defaults[k])&&!Array.isArray(data[k]))data[k]=defaults[k];
-if(!Array.isArray(defaults[k])&&typeof data[k]!==typeof defaults[k])data[k]=defaults[k];
-}
+for(const k of ['tasks','habits','routine','studies','projects','goals'])if(!Array.isArray(data[k]))data[k]=[];
+if(!data.profile||typeof data.profile!=='object')data.profile={name:'',photo:''};
+data.profile={name:data.profile.name||'',photo:data.profile.photo||''};
+if(typeof data.theme!=='string')data.theme='natural';
 }catch(e){data={...defaults};}
-
-let calendarDate=new Date();
-let selectedDate=today();
-
-function save(){
-try{localStorage.setItem('dayflow_data',JSON.stringify(data))}
-catch(e){alert('Não foi possível salvar os dados neste navegador.')}
-}
-
-function markActive(){
-const t=today();
-if(data.lastActive===t)return;
-const yesterday=dateKey(new Date(Date.now()-86400000));
-data.streak=data.lastActive===yesterday?(data.streak||0)+1:1;
-data.lastActive=t;
-}
-
-function xp(n){
-data.xp=Math.max(0,data.xp+n);
-data.coins=Math.max(0,(data.coins||0)+Math.trunc(n/5));
-if(n>0)markActive();
-save();
-}
-
+let calendarDate=new Date(),selectedDate=today();
+function save(){try{localStorage.setItem('dayflow_data',JSON.stringify(data))}catch(e){alert('Não foi possível salvar os dados neste navegador.')}}
+function xp(n){data.xp=Math.max(0,data.xp+n);save()}
 function level(){return Math.floor(data.xp/100)+1}
-
-function safe(s){
-return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-}
-
+function safe(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 function showPage(name){
 document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id==='page-'+name));
 document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===name));
 if(name==='calendar')renderCalendar();
-if(name==='challenges')renderChallenges();
-if(name==='shop')renderShop();
 window.scrollTo(0,0);
 }
-
 document.querySelectorAll('.nav button').forEach(b=>b.addEventListener('click',()=>showPage(b.dataset.page)));
-
-function el(tag,txt,cls){
-const n=document.createElement(tag);
-n.textContent=txt;
-if(cls)n.className=cls;
-return n;
-}
-
-function row(list,nodes){
-const r=document.createElement('div');
-r.className='item';
-nodes.forEach(n=>r.appendChild(n));
-list.appendChild(r);
-}
-
-function empty(list,msg){
-list.innerHTML='';
-list.appendChild(el('div',msg,'empty'));
-}
-
-function removeBtn(fn){
-const b=el('button','×','icon-btn');
-b.title='Excluir';
-b.onclick=fn;
-return b;
-}
+function el(tag,txt,cls){const n=document.createElement(tag);n.textContent=txt;if(cls)n.className=cls;return n}
+function removeBtn(fn){const b=el('button','×','icon-btn');b.title='Excluir';b.onclick=fn;return b}
+function row(list,nodes){const r=document.createElement('div');r.className='item';nodes.forEach(n=>r.appendChild(n));list.appendChild(r)}
+function empty(list,msg){list.innerHTML='';list.appendChild(el('div',msg,'empty'))}
 
 function toggleTask(id){
 const t=data.tasks.find(x=>x.id===id);
@@ -418,137 +418,63 @@ t.done=!t.done;
 if(t.done)xp(10);else xp(-10);
 renderAll();
 }
-
 function renderTasks(){
-const list=$('taskList');
-list.innerHTML='';
+const list=$('taskList');list.innerHTML='';
 $('taskCount').textContent=data.tasks.length+' tarefas';
 if(!data.tasks.length)empty(list,'Você ainda não tem tarefas.');
 data.tasks.forEach(t=>{
-const c=document.createElement('input');
-c.type='checkbox';c.className='check';c.checked=t.done;
-c.onchange=()=>toggleTask(t.id);
+const c=document.createElement('input');c.type='checkbox';c.className='check';c.checked=t.done;c.onchange=()=>toggleTask(t.id);
 const title=el('span',t.name,'grow'+(t.done?' done':''));
 const meta=el('small',(t.date?new Date(t.date+'T12:00:00').toLocaleDateString('pt-BR')+' · ':'')+t.priority,'muted');
-row(list,[c,title,meta,removeBtn(()=>{
-data.tasks=data.tasks.filter(x=>x.id!==t.id);
-renderAll();
-})]);
+row(list,[c,title,meta,removeBtn(()=>{data.tasks=data.tasks.filter(x=>x.id!==t.id);renderAll()})]);
 });
 }
-
 function renderHabits(){
-const list=$('habitList');
-list.innerHTML='';
+const list=$('habitList');list.innerHTML='';
 $('habitCount').textContent=data.habits.length+' hábitos';
 if(!data.habits.length)empty(list,'Adicione seu primeiro hábito.');
 data.habits.forEach(h=>{
-const c=document.createElement('input');
-c.type='checkbox';c.className='check';c.checked=h.lastDone===today();
-c.onchange=()=>{
-if(c.checked){h.lastDone=today();xp(5)}
-else{h.lastDone='';xp(-5)}
-renderAll();
-};
-row(list,[
-c,
-el('span',h.name,'grow'+(c.checked?' done':'')),
-el('span',c.checked?'Feito hoje':'Diário','badge'),
-removeBtn(()=>{
-data.habits=data.habits.filter(x=>x.id!==h.id);
-renderAll();
-})
-]);
+const c=document.createElement('input');c.type='checkbox';c.className='check';c.checked=h.lastDone===today();
+c.onchange=()=>{if(c.checked){h.lastDone=today();xp(5)}else{h.lastDone='';xp(-5)}renderAll()};
+row(list,[c,el('span',h.name,'grow'+(c.checked?' done':'')),el('span',c.checked?'Feito hoje':'Diário','badge'),removeBtn(()=>{data.habits=data.habits.filter(x=>x.id!==h.id);renderAll()})]);
 });
 }
-
 function renderRoutine(){
-const list=$('routineList');
-list.innerHTML='';
+const list=$('routineList');list.innerHTML='';
 if(!data.routine.length)empty(list,'Sua rotina ainda está vazia.');
-[...data.routine].sort((a,b)=>a.time.localeCompare(b.time)).forEach(r=>{
-row(list,[el('strong',r.time),el('span',r.name,'grow'),removeBtn(()=>{
-data.routine=data.routine.filter(x=>x.id!==r.id);
-renderAll();
-})]);
-});
+[...data.routine].sort((a,b)=>a.time.localeCompare(b.time)).forEach(r=>row(list,[el('strong',r.time),el('span',r.name,'grow'),removeBtn(()=>{data.routine=data.routine.filter(x=>x.id!==r.id);renderAll()})]));
 }
-
 function renderStudies(){
-const list=$('studyList');
-list.innerHTML='';
+const list=$('studyList');list.innerHTML='';
 const total=data.studies.reduce((s,x)=>s+x.minutes,0);
 $('studyTotal').textContent=(total/60).toFixed(1)+'h';
 if(!data.studies.length)empty(list,'Nenhuma sessão registrada.');
-data.studies.slice().reverse().forEach(s=>{
-row(list,[
-el('span',s.subject,'grow'),
-el('span',s.minutes+' min','badge'),
-el('small',s.date,'muted'),
-removeBtn(()=>{
-data.studies=data.studies.filter(x=>x.id!==s.id);
-xp(-Math.max(1,Math.floor(s.minutes/10)));
-renderAll();
-})
-]);
-});
+data.studies.slice().reverse().forEach(s=>row(list,[el('span',s.subject,'grow'),el('span',s.minutes+' min','badge'),el('small',s.date,'muted'),removeBtn(()=>{data.studies=data.studies.filter(x=>x.id!==s.id);xp(-Math.max(1,Math.floor(s.minutes/10)));renderAll()})]));
 }
-
 function renderProjects(){
-const list=$('projectList');
-list.innerHTML='';
+const list=$('projectList');list.innerHTML='';
 if(!data.projects.length){empty(list,'Nenhum projeto criado.');return}
 data.projects.forEach(p=>{
-const card=document.createElement('div');
-card.className='card';
-card.style.marginTop='8px';
-const head=document.createElement('div');
-head.className='card-head';
-head.append(el('strong',p.name),removeBtn(()=>{
-data.projects=data.projects.filter(x=>x.id!==p.id);
-renderAll();
-}));
-const range=document.createElement('input');
-range.type='range';range.min=0;range.max=100;range.value=p.progress;
-range.style.width='100%';
-range.oninput=()=>{
-p.progress=Number(range.value);
-label.textContent=p.progress+'%';
-save();renderDashboard();
-};
+const card=document.createElement('div');card.className='card';card.style.marginTop='8px';
+const head=document.createElement('div');head.className='card-head';
+head.append(el('strong',p.name),removeBtn(()=>{data.projects=data.projects.filter(x=>x.id!==p.id);renderAll()}));
+const range=document.createElement('input');range.type='range';range.min=0;range.max=100;range.value=p.progress;range.style.width='100%';
+range.oninput=()=>{p.progress=Number(range.value);label.textContent=p.progress+'%';save();renderDashboard()};
 const label=el('p',p.progress+'% concluído','note');
-card.append(head,range,label);
-list.appendChild(card);
+card.append(head,range,label);list.appendChild(card);
 });
 }
-
 function renderGoals(){
-const list=$('goalList');
-list.innerHTML='';
+const list=$('goalList');list.innerHTML='';
 if(!data.goals.length)empty(list,'Você ainda não definiu metas.');
 data.goals.forEach(g=>{
-const c=document.createElement('input');
-c.type='checkbox';c.className='check';c.checked=g.done;
-c.onchange=()=>{
-g.done=c.checked;
-if(g.done)xp(20);else xp(-20);
-renderAll();
-};
-row(list,[
-c,
-el('span',g.name,'grow'+(g.done?' done':'')),
-el('small',g.date?'Até '+new Date(g.date+'T12:00:00').toLocaleDateString('pt-BR'):'Sem prazo','muted'),
-removeBtn(()=>{
-data.goals=data.goals.filter(x=>x.id!==g.id);
-renderAll();
-})
-]);
+const c=document.createElement('input');c.type='checkbox';c.className='check';c.checked=g.done;
+c.onchange=()=>{g.done=c.checked;if(g.done)xp(20);else xp(-20);renderAll()};
+row(list,[c,el('span',g.name,'grow'+(g.done?' done':'')),el('small',g.date?'Até '+new Date(g.date+'T12:00:00').toLocaleDateString('pt-BR'):'Sem prazo','muted'),removeBtn(()=>{data.goals=data.goals.filter(x=>x.id!==g.id);renderAll()})]);
 });
 }
-
 function renderCalendar(){
-const grid=$('calendarGrid');
-grid.innerHTML='';
+const grid=$('calendarGrid');grid.innerHTML='';
 const y=calendarDate.getFullYear(),m=calendarDate.getMonth();
 $('monthName').textContent=new Date(y,m,1).toLocaleDateString('pt-BR',{month:'long',year:'numeric'});
 ['Dom','Seg','Ter','Qua','Qui','Sex','Sáb'].forEach(d=>grid.append(el('div',d,'cal-name')));
@@ -563,26 +489,13 @@ cell.onclick=()=>{selectedDate=date;renderCalendar()};
 grid.append(cell);
 }
 $('selectedDateTitle').textContent='Atividades — '+new Date(selectedDate+'T12:00:00').toLocaleDateString('pt-BR');
-const list=$('selectedDateTasks');
-list.innerHTML='';
+const list=$('selectedDateTasks');list.innerHTML='';
 const found=data.tasks.filter(t=>t.date===selectedDate);
 if(!found.length)empty(list,'Nenhuma tarefa nessa data.');
-found.forEach(t=>row(list,[
-el('span',t.name,'grow'+(t.done?' done':'')),
-el('span',t.done?'Concluída':'Pendente','badge')
-]));
+found.forEach(t=>row(list,[el('span',t.name,'grow'+(t.done?' done':'')),el('span',t.done?'Concluída':'Pendente','badge')]));
 }
-
-function changeMonth(n){
-calendarDate.setMonth(calendarDate.getMonth()+n);
-renderCalendar();
-}
-
-function goToday(){
-calendarDate=new Date();
-selectedDate=today();
-renderCalendar();
-}
+function changeMonth(n){calendarDate.setMonth(calendarDate.getMonth()+n);renderCalendar()}
+function goToday(){calendarDate=new Date();selectedDate=today();renderCalendar()}
 
 const achievements=[
 ['🌱','Primeiro passo','Crie sua primeira tarefa',()=>data.tasks.length>0],
@@ -595,43 +508,30 @@ const achievements=[
 ['💡','Criatividade','Crie um projeto',()=>data.projects.length>0],
 ['📖','Dedicação','Registre 5 estudos',()=>data.studies.length>=5]
 ];
-
 function renderAchievements(){
-const list=$('achievementList');
-list.innerHTML='';
+const list=$('achievementList');list.innerHTML='';
 achievements.forEach(a=>{
-const ok=a[3]();
-const card=document.createElement('div');
+const ok=a[3](),card=document.createElement('div');
 card.className='achievement'+(ok?'':' locked');
 card.append(el('div',a[0],'medal'),el('strong',a[1]),el('p',ok?'Conquista desbloqueada':a[2]));
 list.append(card);
 });
 }
-
 function renderStats(){
 $('statXP').textContent=data.xp;
 $('statTasks').textContent=data.tasks.filter(t=>t.done).length;
 $('statHabits').textContent=data.habits.length;
 $('statSessions').textContent=data.studies.length;
-const chart=$('statsChart');
-chart.innerHTML='';
-const vals=[
-['Tarefas',data.tasks.filter(t=>t.done).length],
-['Hábitos',data.habits.filter(h=>h.lastDone===today()).length],
-['Estudos',data.studies.length],
-['Projetos',data.projects.length],
-['Metas',data.goals.length]
-];
+const chart=$('statsChart');chart.innerHTML='';
+const vals=[['Tarefas',data.tasks.filter(t=>t.done).length],['Hábitos',data.habits.filter(h=>h.lastDone===today()).length],['Estudos',data.studies.length],['Projetos',data.projects.length],['Metas',data.goals.length]];
 const max=Math.max(1,...vals.map(v=>v[1]));
 vals.forEach(v=>{
-const item=el('div','','bar-item');
-const bar=el('div','','bar');
+const item=el('div','','bar-item'),bar=el('div','','bar');
 bar.style.height=(v[1]/max*100)+'%';
 item.append(bar,el('small',v[0]));
 chart.append(item);
 });
 }
-
 function renderDashboard(){
 const done=data.tasks.filter(t=>t.done).length;
 const hab=data.habits.filter(h=>h.lastDone===today()).length;
@@ -645,108 +545,57 @@ $('dashLevel').textContent='Nível '+level();
 $('levelProgress').style.width=(data.xp%100)+'%';
 $('nextLevel').textContent=(data.xp%100)+' / 100 XP para o próximo nível';
 $('topXP').textContent='✦ '+data.xp+' XP';
-
-const tasks=$('dashTaskList');
-tasks.innerHTML='';
+const tasks=$('dashTaskList');tasks.innerHTML='';
 const pending=data.tasks.filter(t=>!t.done).slice(0,5);
 if(!pending.length)empty(tasks,'Nenhuma tarefa pendente.');
 pending.forEach(t=>row(tasks,[el('span',t.name,'grow'),el('span',t.priority,'badge')]));
-
-const habits=$('dashHabitList');
-habits.innerHTML='';
+const habits=$('dashHabitList');habits.innerHTML='';
 if(!data.habits.length)empty(habits,'Nenhum hábito cadastrado.');
-data.habits.slice(0,5).forEach(h=>row(habits,[
-el('span',h.name,'grow'),
-el('span',h.lastDone===today()?'Feito':'Pendente','badge')
-]));
+data.habits.slice(0,5).forEach(h=>row(habits,[el('span',h.name,'grow'),el('span',h.lastDone===today()?'Feito':'Pendente','badge')]));
 }
 
-const shopItems=[
-['🌿','Título: Constante','Mostra seu compromisso com a rotina.',30,'title_constante'],
-['⭐','Título: Estrela','Um título especial para seu perfil.',60,'title_estrela'],
-['🌙','Tema: Noite','Desbloqueio decorativo do tema noturno (em breve).',100,'theme_night'],
-['☁️','Tema: Nuvem','Desbloqueio decorativo extra (em breve).',100,'theme_cloud']
-];
-
-function challengeData(){
-const t=today();
-const doneTasks=data.tasks.filter(x=>x.done&&x.date===t).length;
-const doneHabits=data.habits.filter(x=>x.lastDone===t).length;
-const study=data.studies.filter(x=>x.date===t).reduce((a,x)=>a+x.minutes,0);
-return [
-{id:'task',name:'Conclua 1 tarefa',desc:'Finalize pelo menos uma tarefa marcada para hoje.',ok:doneTasks>=1},
-{id:'habit',name:'Cuide de um hábito',desc:'Marque um hábito como realizado hoje.',ok:doneHabits>=1},
-{id:'study',name:'Dedique 20 minutos aos estudos',desc:'Registre ao menos 20 minutos de estudo hoje.',ok:study>=20}
-];
+function applyTheme(){
+document.body.dataset.theme=data.theme||'natural';
+document.querySelectorAll('[data-theme-choice]').forEach(b=>b.classList.toggle('active',b.dataset.themeChoice===(data.theme||'natural')));
 }
-
-function claimChallenge(id){
-const key=today()+':'+id;
-if(data.claimedChallenges.includes(key))return;
-const c=challengeData().find(x=>x.id===id);
-if(!c||!c.ok)return;
-data.claimedChallenges.push(key);
-data.xp+=25;
-data.coins+=15;
-renderAll();
-}
-
-function renderChallenges(){
-const list=$('challengeList');
-if(!list)return;
-list.innerHTML='';
-const cs=challengeData();
-const claimed=cs.filter(c=>data.claimedChallenges.includes(today()+':'+c.id)).length;
-$('challengeCount').textContent=claimed+'/'+cs.length;
-$('coinBalance').textContent=data.coins||0;
-$('streakCount').textContent=(data.streak||0)+' 🔥';
-$('challengeDate').textContent=new Date().toLocaleDateString('pt-BR');
-
-cs.forEach(c=>{
-const card=document.createElement('div');
-card.className='challenge';
-const head=document.createElement('div');
-head.className='card-head';
-head.append(el('h3',c.name),el('span',c.ok?'Concluído':'Em andamento','badge'));
-const p=el('p',c.desc);
-const already=data.claimedChallenges.includes(today()+':'+c.id);
-const b=el('button',already?'Recompensa resgatada':c.ok?'Resgatar +25 XP e 15 moedas':'Ainda não concluído','btn');
-b.disabled=!c.ok||already;
-b.onclick=()=>claimChallenge(c.id);
-card.append(head,p,b);
-list.append(card);
+function renderProfile(){
+const name=data.profile.name||'Meu perfil';
+$('profileDisplayName').textContent=name;
+$('profileName').value=data.profile.name||'';
+$('profileLevel').textContent='Nível '+level()+' · '+(data.xp>=500?'Avançada':data.xp>=200?'Em evolução':'Iniciante');
+const avatar=$('profileAvatar');avatar.innerHTML='';
+if(data.profile.photo){
+const img=document.createElement('img');img.src=data.profile.photo;img.alt='Foto de perfil';avatar.appendChild(img);
+}else avatar.textContent=name==='Meu perfil'?'☺':name.trim().charAt(0).toUpperCase();
+$('profileXP').textContent=data.xp;
+$('profileTasks').textContent=data.tasks.filter(t=>t.done).length;
+$('profileHabits').textContent=data.habits.length;
+const titles=$('profileTitles');titles.innerHTML='';
+const available=[];
+if(data.xp>=0)available.push('Iniciante');
+if(data.xp>=100)available.push('Constante');
+if(data.xp>=250)available.push('Dedicada');
+if(data.xp>=500)available.push('Persistente');
+if(data.xp>=1000)available.push('Lenda do DAYFLOW');
+available.forEach(t=>{
+const chip=document.createElement('span');chip.className='title-chip';chip.textContent='✦ '+t;titles.appendChild(chip);
 });
 }
-
-function buyItem(id){
-const item=shopItems.find(x=>x[4]===id);
-if(!item||data.inventory.includes(id)||data.coins<item[3])return;
-data.coins-=item[3];
-data.inventory.push(id);
-renderAll();
-}
-
-function renderShop(){
-const list=$('shopList');
-if(!list)return;
-list.innerHTML='';
-$('shopCoins').textContent='🪙 '+(data.coins||0)+' moedas';
-shopItems.forEach(i=>{
-const r=document.createElement('div');
-r.className='shop-item';
-r.append(el('div',i[0],'shop-icon'));
-const info=document.createElement('div');
-info.className='grow';
-info.append(el('strong',i[1]),el('p',i[2],'note'));
-r.append(info);
-const owned=data.inventory.includes(i[4]);
-const b=el('button',owned?'Desbloqueado':'🪙 '+i[3],'btn-light');
-b.disabled=owned||data.coins<i[3];
-b.onclick=()=>buyItem(i[4]);
-r.append(b);
-list.append(r);
+$('profileForm').addEventListener('submit',e=>{
+e.preventDefault();
+data.profile.name=$('profileName').value.trim();
+const file=$('profilePhoto').files[0];
+const finish=()=>{save();renderProfile();alert('Perfil salvo!');};
+if(file){
+if(file.size>700000){alert('Escolha uma imagem de até 700 KB.');return;}
+const reader=new FileReader();
+reader.onload=()=>{data.profile.photo=reader.result;finish()};
+reader.readAsDataURL(file);
+}else finish();
 });
-}
+document.querySelectorAll('[data-theme-choice]').forEach(b=>b.addEventListener('click',()=>{
+data.theme=b.dataset.themeChoice;save();applyTheme();
+}));
 
 function renderAll(){
 save();
@@ -759,96 +608,67 @@ renderProjects();
 renderGoals();
 renderAchievements();
 renderStats();
-renderChallenges();
-renderShop();
 if($('page-calendar').classList.contains('active'))renderCalendar();
+if($('page-profile'))renderProfile();
+applyTheme();
 }
-
 $('taskForm').addEventListener('submit',e=>{
 e.preventDefault();
-const name=$('taskName').value.trim();
-if(!name)return;
+const name=$('taskName').value.trim();if(!name)return;
 data.tasks.push({id:uid(),name,date:$('taskDate').value||today(),priority:$('taskPriority').value,done:false});
-$('taskForm').reset();
-renderAll();
+$('taskForm').reset();renderAll();
 });
-
 $('habitForm').addEventListener('submit',e=>{
 e.preventDefault();
-const name=$('habitName').value.trim();
-if(!name)return;
+const name=$('habitName').value.trim();if(!name)return;
 data.habits.push({id:uid(),name,lastDone:''});
-$('habitForm').reset();
-renderAll();
+$('habitForm').reset();renderAll();
 });
-
 $('routineForm').addEventListener('submit',e=>{
 e.preventDefault();
 data.routine.push({id:uid(),time:$('routineTime').value,name:$('routineName').value.trim()});
-$('routineForm').reset();
-renderAll();
+$('routineForm').reset();renderAll();
 });
-
 $('studyForm').addEventListener('submit',e=>{
 e.preventDefault();
-const subject=$('studySubject').value.trim();
-const minutes=Number($('studyMinutes').value);
+const subject=$('studySubject').value.trim(),minutes=Number($('studyMinutes').value);
 if(!subject||!Number.isFinite(minutes)||minutes<1)return;
 data.studies.push({id:uid(),subject,minutes,date:today()});
 xp(Math.max(1,Math.floor(minutes/10)));
-$('studyForm').reset();
-renderAll();
+$('studyForm').reset();renderAll();
 });
-
 $('projectForm').addEventListener('submit',e=>{
 e.preventDefault();
-const name=$('projectName').value.trim();
-if(!name)return;
+const name=$('projectName').value.trim();if(!name)return;
 data.projects.push({id:uid(),name,progress:0});
-$('projectForm').reset();
-renderAll();
+$('projectForm').reset();renderAll();
 });
-
 $('goalForm').addEventListener('submit',e=>{
 e.preventDefault();
-const name=$('goalName').value.trim();
-if(!name)return;
+const name=$('goalName').value.trim();if(!name)return;
 data.goals.push({id:uid(),name,date:$('goalDate').value,done:false});
-$('goalForm').reset();
-renderAll();
+$('goalForm').reset();renderAll();
 });
-
 function exportData(){
 const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'});
-const url=URL.createObjectURL(blob);
-const a=document.createElement('a');
-a.href=url;
-a.download='dayflow-backup.json';
-a.click();
-URL.revokeObjectURL(url);
+const url=URL.createObjectURL(blob),a=document.createElement('a');
+a.href=url;a.download='dayflow-backup.json';a.click();URL.revokeObjectURL(url);
 }
-
 $('importFile').addEventListener('change',async e=>{
-const file=e.target.files[0];
-if(!file)return;
+const file=e.target.files[0];if(!file)return;
 try{
 const obj=JSON.parse(await file.text());
 if(!obj||!Array.isArray(obj.tasks)||!Array.isArray(obj.habits))throw Error();
-data={...defaults,...obj};
-renderAll();
-alert('Backup importado com sucesso!');
-}catch(err){
-alert('Não foi possível importar esse arquivo.');
-}
+data={...defaults,...obj,profile:{...defaults.profile,...(obj.profile||{})}};
+renderAll();alert('Backup importado com sucesso!');
+}catch(err){alert('Não foi possível importar esse arquivo.')}
 e.target.value='';
 });
-
 function clearData(){
 if(!confirm('Tem certeza de que deseja apagar todos os dados do DAYFLOW?'))return;
-data={...defaults};
+data={...defaults,profile:{...defaults.profile}};
 renderAll();
 }
-
 $('topDate').textContent=new Date().toLocaleDateString('pt-BR',{weekday:'long',day:'numeric',month:'long'});
 renderAll();
 </script>
