@@ -17,7 +17,20 @@ button{cursor:pointer;border:0}
 .tagline{font-size:9px;letter-spacing:2px;color:var(--muted);margin:6px 0 34px}
 .nav-label{font-size:9px;letter-spacing:1.7px;color:#a1a397;margin:18px 10px 8px}
 .nav button{width:100%;padding:11px 12px;text-align:left;background:transparent;color:#74796f;border-radius:9px;margin:2px 0;font-size:12px;display:flex;align-items:center;gap:12px}
-.nav button:hover,.nav button.active{background:var(--pale);color:#46513f;font-weight:700}
+.nav button:hover,.nav button.active
+  .nav{
+  flex:1;
+  min-height:0;
+  overflow-y:auto;
+  overflow-x:hidden;
+  padding-bottom:15px;
+  scrollbar-width:thin;
+  scrollbar-color:#c5cfb9 transparent;
+}
+
+.sidebar{
+  overflow-y:auto;
+}{background:var(--pale);color:#46513f;font-weight:700}
 .ico{width:18px;text-align:center;font-size:16px}
 .side-note{margin-top:auto;background:var(--bg);padding:14px;border-radius:12px;font-size:11px;line-height:1.6}
 .side-note span{display:block;color:var(--muted)}
