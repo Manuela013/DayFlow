@@ -3,155 +3,85 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>DAYFLOW — Your personal space</title>
+<title>DAYFLOW — Organize sua vida</title>
 <style>
-:root {
-  --bg:#f7f6f1;
-  --surface:#fff;
-  --soft:#eeece3;
-  --green:#77836b;
-  --green2:#e5e9df;
-  --text:#34382f;
-  --muted:#96988e;
-  --line:#eae9e1;
-  --orange:#d7a77b;
-  --shadow:0 4px 18px rgba(50,55,40,.04);
-}
-*{box-sizing:border-box;margin:0;padding:0}
-body{font-family:Inter,Arial,sans-serif;background:var(--bg);color:var(--text)}
-button,input,select,textarea{font:inherit}
-button{cursor:pointer;border:0}
-.layout{display:flex;min-height:100vh}
-.sidebar{width:245px;background:#fff;border-right:1px solid var(--line);padding:28px 17px;position:fixed;inset:0 auto 0 0;overflow-y:auto;z-index:10}
-.logo{font-size:23px;font-weight:850;letter-spacing:3px;padding:0 13px 8px}
-.logo span{color:var(--green)}
-.tagline{font-size:11px;color:var(--muted);padding:0 13px 30px}
-.nav-label{font-size:10px;letter-spacing:1.5px;color:#a5a69e;padding:15px 13px 9px;font-weight:700}
-.nav button{width:100%;display:flex;gap:12px;align-items:center;padding:12px 13px;border-radius:10px;background:transparent;color:#777b70;text-align:left;font-size:13px;margin:2px 0}
-.nav button:hover,.nav button.active{background:var(--green2);color:#4d5b45;font-weight:700}
-.nav .ico{width:20px;text-align:center;font-size:16px}
-.profile-mini{margin:28px 5px 0;padding:15px 10px;background:var(--bg);border-radius:12px;font-size:12px}
-.profile-mini strong{display:block;margin-bottom:5px}
-.profile-mini span{color:var(--muted)}
-.main{margin-left:245px;width:calc(100% - 245px);min-width:0}
-.topbar{height:67px;background:rgba(255,255,255,.88);border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 35px;position:sticky;top:0;z-index:5}
-.topbar small{color:var(--muted)}
-.top-actions{display:flex;gap:10px;align-items:center}
-.xp-pill{background:var(--green2);padding:9px 13px;border-radius:30px;font-size:12px;font-weight:700;color:#53614b}
-.content{max-width:1250px;padding:35px;margin:auto}
-.page{display:none}
-.page.active{display:block}
-.page-head{display:flex;justify-content:space-between;align-items:flex-start;gap:15px;margin-bottom:25px}
-.eyebrow{font-size:10px;letter-spacing:2px;color:var(--green);font-weight:800;margin-bottom:9px}
-h1{font-size:29px;letter-spacing:-.8px}
-.subtitle{color:var(--muted);font-size:13px;margin-top:8px;line-height:1.6}
-h2{font-size:17px;margin-bottom:17px}
-h3{font-size:14px}
-.btn{padding:11px 16px;background:var(--green);color:white;border-radius:9px;font-size:12px;font-weight:700}
-.btn:hover{opacity:.85}
-.btn-light{padding:10px 14px;background:var(--soft);color:var(--text);border-radius:9px;font-size:12px}
-.btn-danger{background:#f4e6e1;color:#9c6556}
-.grid{display:grid;gap:16px}
-.stats-grid{grid-template-columns:repeat(4,minmax(0,1fr));margin-bottom:18px}
-.card{background:var(--surface);border:1px solid var(--line);border-radius:15px;padding:21px;box-shadow:var(--shadow);min-width:0}
-.stat-label{color:var(--muted);font-size:11px}
-.stat-value{font-size:27px;font-weight:750;margin:12px 0 5px}
-.stat-foot{font-size:10px;color:var(--green)}
-.dashboard-grid{grid-template-columns:1.45fr 1fr}
-.card-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:17px}
-.card-head h2{margin:0}
-.progress-track{height:8px;background:var(--soft);border-radius:20px;overflow:hidden}
-.progress-fill{height:100%;background:var(--green);border-radius:20px;transition:width .25s}
-.level-card{background:#e8e9df}
-.level-number{font-size:36px;font-weight:800;margin:12px 0 4px}
-.level-card p{font-size:11px;color:#777d6e;margin-bottom:17px}
-.level-card .progress-track{background:#d3d6ca}
-.list{display:flex;flex-direction:column}
-.list-row{display:flex;align-items:center;gap:11px;padding:12px 0;border-bottom:1px solid var(--line);font-size:12px}
-.list-row:last-child{border-bottom:0}
-.list-row .grow{flex:1;min-width:0}
-.muted{color:var(--muted)}
-.check{width:17px;height:17px;accent-color:var(--green);flex-shrink:0}
-.done-text{text-decoration:line-through;color:var(--muted)}
-.badge{font-size:10px;padding:5px 8px;border-radius:20px;background:var(--green2);color:#58634f;white-space:nowrap}
-.badge.orange{background:#f5eadf;color:#a7774e}
-.badge.gray{background:var(--soft);color:#777}
-.empty{padding:18px 0;color:var(--muted);font-size:12px;text-align:center}
-.form-row{display:flex;gap:9px;margin-bottom:15px;flex-wrap:wrap}
-.field{padding:11px 12px;background:#faf9f6;border:1px solid var(--line);border-radius:9px;color:var(--text);font-size:12px;min-width:0}
-.field:focus{outline:1px solid var(--green)}
-.field.grow{flex:1}
-select.field{min-width:110px}
-textarea.field{width:100%;resize:vertical}
-.two-col{grid-template-columns:1fr 1fr}
-.three-col{grid-template-columns:repeat(3,1fr)}
-.task-title{font-size:12px;overflow-wrap:anywhere}
-.icon-btn{background:transparent;color:#a2a399;padding:5px 7px;font-size:15px}
-.icon-btn:hover{color:#9a6556}
-.small{font-size:11px}
-.calendar{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
-.cal-day-name{text-align:center;font-size:10px;color:var(--muted);padding:9px 0}
-.cal-cell{background:#faf9f6;border:1px solid var(--line);border-radius:9px;min-height:72px;padding:8px;font-size:11px;cursor:pointer}
-.cal-cell:hover{border-color:var(--green)}
-.cal-cell.today{background:var(--green2);border-color:#cbd3c2}
-.cal-cell.selected{outline:2px solid var(--green)}
-.cal-cell.muted-day{opacity:.35}
-.cal-dot{width:5px;height:5px;background:var(--green);border-radius:50%;display:inline-block;margin:7px 2px 0}
-.month-controls{display:flex;align-items:center;gap:12px}
-.month-controls button{background:var(--soft);border-radius:7px;padding:7px 11px}
-.subject-chip{display:inline-block;background:var(--green2);padding:5px 8px;border-radius:6px;font-size:10px;margin:3px}
-.achievement{border:1px solid var(--line);border-radius:12px;padding:15px;text-align:center}
-.achievement .medal{font-size:27px;margin-bottom:9px}
-.achievement strong{font-size:12px;display:block}
-.achievement p{font-size:10px;color:var(--muted);margin-top:6px}
-.achievement.locked{opacity:.4;filter:grayscale(1)}
-.bar-chart{height:150px;display:flex;align-items:end;gap:12px;padding-top:20px}
-.bar-item{flex:1;display:flex;flex-direction:column;align-items:center;gap:7px;height:100%;justify-content:end}
-.bar{width:100%;max-width:36px;background:#9ba58f;border-radius:6px 6px 2px 2px;min-height:3px}
-.bar-item small{font-size:9px;color:var(--muted)}
-.note{font-size:11px;color:var(--muted);line-height:1.6}
-.mobile-menu{display:none}
-hr{border:0;border-top:1px solid var(--line);margin:17px 0}
-@media(max-width:900px){
-.sidebar{width:205px}.main{margin-left:205px;width:calc(100% - 205px)}
-.content{padding:25px}.stats-grid{grid-template-columns:repeat(2,1fr)}
-}
-@media(max-width:650px){
-.sidebar{width:100%;height:auto;inset:auto 0 0 0;top:auto;border-right:0;border-top:1px solid var(--line);padding:7px 5px;display:flex;overflow-x:auto}
-.logo,.tagline,.nav-label,.profile-mini{display:none}
-.nav{display:flex;width:100%;justify-content:space-around}
-.nav button{width:auto;min-width:58px;display:flex;flex-direction:column;gap:3px;padding:7px 5px;font-size:9px}
-.nav .ico{font-size:17px}
-.main{margin:0;width:100%;padding-bottom:75px}
-.topbar{height:55px;padding:0 17px}
-.content{padding:23px 15px}
-h1{font-size:24px}
-.page-head{flex-direction:column}
-.stats-grid{gap:9px}
-.card{padding:16px}
-.dashboard-grid,.two-col,.three-col{grid-template-columns:1fr}
-.cal-cell{min-height:52px;padding:5px}
-}
-
-/* DAYFLOW upgrades */
-:root{--accent:#77836b;--accent-soft:#e5e9df}
-body[data-theme="lavender"]{--bg:#f6f2fa;--green:#8976a8;--green2:#ece5f4;--text:#393342;--soft:#eeeaf2;--line:#e9e2ef}
-body[data-theme="blue"]{--bg:#f1f5f8;--green:#6f899d;--green2:#e1ebf1;--text:#303c43;--soft:#e8eef1;--line:#dfe7eb}
-body[data-theme="rose"]{--bg:#faf3f1;--green:#ad817e;--green2:#f1e4e1;--text:#453735;--soft:#f2eae7;--line:#eee2df}
-.profile-avatar{width:58px;height:58px;border-radius:50%;object-fit:cover;background:var(--green2);display:grid;place-items:center;font-size:24px;color:var(--green);overflow:hidden}
-.profile-avatar img{width:100%;height:100%;object-fit:cover}
-.profile-panel{display:flex;align-items:center;gap:15px;margin-bottom:18px}
-.profile-panel p{font-size:12px;color:var(--muted);margin-top:5px}
-.league-rank{display:flex;align-items:center;justify-content:space-between;padding:13px 0;border-bottom:1px solid var(--line);font-size:12px}
-.league-rank:last-child{border:0}
-.league-rank.current{font-weight:800;color:var(--green)}
-.timer{font-size:clamp(48px,9vw,76px);font-weight:800;letter-spacing:-3px;text-align:center;margin:22px 0;color:var(--text);font-variant-numeric:tabular-nums}
-.timer-actions{display:flex;justify-content:center;gap:9px;flex-wrap:wrap}
-.focus-presets{display:flex;justify-content:center;gap:8px;flex-wrap:wrap}
-.focus-presets button{padding:8px 12px;border-radius:20px;background:var(--soft);font-size:11px;color:var(--text)}
-.focus-presets button.active{background:var(--green2);color:var(--green);font-weight:800}
-.setting-line{display:flex;align-items:center;justify-content:space-between;gap:15px;padding:13px 0;border-bottom:1px solid var(--line);font-size:12px}
-@media(max-width:650px){.profile-panel{align-items:flex-start}.timer{margin:16px 0}}
-
+:root{--bg:#f5f4ef;--paper:#fff;--ink:#292d27;--muted:#858a7e;--line:#e9e8df;--green:#78866b;--pale:#e9ede4;--accent:#c5cfb9;--shadow:0 8px 24px #343b2b0a}
+*{box-sizing:border-box;margin:0;padding:0}body{font-family:Inter,Arial,sans-serif;background:var(--bg);color:var(--ink);min-height:100vh}button,input,select,textarea{font:inherit}button{cursor:pointer;border:0}.app{min-height:100vh}.sidebar{position:fixed;inset:0 auto 0 0;width:238px;background:var(--paper);border-right:1px solid var(--line);padding:28px 17px;display:flex;flex-direction:column;z-index:5}.logo{font-size:23px;font-weight:900;letter-spacing:2px}.logo span{color:var(--green)}.tagline{font-size:9px;letter-spacing:2px;color:var(--muted);margin:6px 0 34px}.nav-label{font-size:9px;letter-spacing:1.7px;color:#a1a397;margin:18px 10px 8px}.nav button{width:100%;padding:11px 12px;text-align:left;background:transparent;color:#74796f;border-radius:9px;margin:2px 0;font-size:12px;display:flex;align-items:center;gap:12px}.nav button:hover,.nav button.active{background:var(--pale);color:#46513f;font-weight:700}.ico{width:18px;text-align:center;font-size:16px}.side-note{margin-top:auto;background:var(--bg);padding:14px;border-radius:12px;font-size:11px;line-height:1.6}.side-note span{display:block;color:var(--muted)}.main{margin-left:238px;min-height:100vh}.topbar{height:65px;background:#ffffffdf;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 34px;position:sticky;top:0;z-index:3;backdrop-filter:blur(10px)}.topbar small{color:var(--muted);font-size:11px}.xp{background:var(--pale);color:#536149;border-radius:30px;padding:9px 13px;font-size:11px;font-weight:800}.content{max-width:1250px;margin:auto;padding:32px}.page{display:none}.page.active{display:block}.page-head{display:flex;justify-content:space-between;gap:16px;align-items:flex-start;margin-bottom:24px}.eyebrow{font-size:9px;letter-spacing:2px;color:var(--green);font-weight:800;margin-bottom:8px}h1{font-size:28px;letter-spacing:-.8px}h2{font-size:16px;margin-bottom:15px}h3{font-size:13px}.subtitle{font-size:12px;color:var(--muted);margin-top:8px;line-height:1.6}.grid{display:grid;gap:15px}.stats-grid{grid-template-columns:repeat(4,minmax(0,1fr));margin-bottom:16px}.two-col{grid-template-columns:1fr 1fr}.three-col{grid-template-columns:repeat(3,1fr)}.dashboard-grid{grid-template-columns:1.35fr 1fr}.card{background:var(--paper);border:1px solid var(--line);border-radius:15px;padding:20px;box-shadow:var(--shadow);min-width:0}.stat-label{font-size:10px;color:var(--muted)}.stat-value{font-size:27px;font-weight:800;margin:10px 0 4px}.stat-foot{font-size:10px;color:var(--green)}.card-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:15px}.card-head h2{margin:0}.level-card{background:#e9ede4}.level-number{font-size:34px;font-weight:900;margin:10px 0 4px}.level-card p{font-size:11px;color:#747d6a;margin:0 0 15px}.track{height:8px;background:#d5dccd;border-radius:20px;overflow:hidden}.fill{height:100%;background:var(--green);width:0;transition:width .2s}.list{display:flex;flex-direction:column}.item{display:flex;align-items:center;gap:10px;padding:12px 0;border-bottom:1px solid var(--line);font-size:12px}.item:last-child{border:0}.grow{flex:1;min-width:0}.muted{color:var(--muted)}.done{text-decoration:line-through;color:#a1a397}.check{accent-color:var(--green);width:16px;height:16px}.badge{font-size:9px;background:var(--pale);color:#59664e;padding:5px 8px;border-radius:20px;white-space:nowrap}.empty{text-align:center;color:var(--muted);font-size:12px;padding:20px 0}.btn{background:var(--green);color:white;border-radius:9px;padding:10px 15px;font-size:11px;font-weight:700}.btn:hover{filter:brightness(.95)}.btn-light{background:var(--pale);color:#4f5b47;border-radius:9px;padding:10px 13px;font-size:11px}.btn-danger{background:#f5e8e3;color:#986354}.icon-btn{background:transparent;color:#a2a397;font-size:17px;padding:4px 7px}.icon-btn:hover{color:#a35f50}.form-row{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}.field{min-width:0;padding:10px 11px;border:1px solid var(--line);background:#fbfaf7;border-radius:8px;font-size:11px;color:var(--ink)}.field:focus{outline:2px solid #cbd5c1}.field.grow{flex:1}.field.full{width:100%;margin-bottom:9px}.note{font-size:10px;color:var(--muted);line-height:1.6}.calendar{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}.cal-name{text-align:center;font-size:10px;color:var(--muted);padding:8px 0}.cal-cell{min-height:65px;padding:7px;background:#faf9f6;border:1px solid var(--line);border-radius:8px;font-size:11px;cursor:pointer}.cal-cell:hover{border-color:var(--green)}.cal-cell.today{background:var(--pale)}.cal-cell.selected{outline:2px solid var(--green)}.cal-cell small{display:block;color:var(--green);margin-top:5px}.month-controls{display:flex;gap:10px;align-items:center}.month-controls button{background:var(--pale);padding:6px 10px;border-radius:7px}.chart{height:160px;display:flex;align-items:end;gap:14px;padding:15px 5px 0}.bar-item{flex:1;height:100%;display:flex;flex-direction:column;justify-content:end;align-items:center;gap:7px}.bar{width:min(38px,75%);min-height:3px;background:#9eaa91;border-radius:6px 6px 2px 2px}.bar-item small{font-size:9px;color:var(--muted)}.achievement{border:1px solid var(--line);border-radius:12px;padding:15px;text-align:center}.achievement .medal{font-size:25px;margin-bottom:8px}.achievement strong{font-size:11px;display:block}.achievement p{font-size:10px;color:var(--muted);margin-top:5px}.locked{opacity:.4;filter:grayscale(1)}hr{border:0;border-top:1px solid var(--line);margin:17px 0}.mobile-title{display:none}
+@media(max-width:900px){.sidebar{width:200px}.main{margin-left:200px}.content{padding:24px}.stats-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:650px){.sidebar{inset:auto 0 0;width:100%;height:auto;padding:7px;background:#fff;border:0;border-top:1px solid var(--line)}.logo,.tagline,.nav-label,.side-note{display:none}.nav{display:flex;justify-content:space-around;overflow-x:auto}.nav button{width:auto;min-width:55px;padding:7px 5px;margin:0;display:flex;flex-direction:column;gap:3px;font-size:9px}.ico{font-size:16px}.main{margin:0;padding-bottom:68px}.topbar{height:54px;padding:0 15px}.content{padding:22px 14px}h1{font-size:24px}.stats-grid,.two-col,.three-col,.dashboard-grid{grid-template-columns:1fr}.stats-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.card{padding:16px}.page-head{margin-bottom:18px}.cal-cell{min-height:49px;padding:5px}}
 </style>
 </head>
+<body>
+<div class="app">
+<aside class="sidebar"><div class="logo">DAY<span>FLOW</span></div><div class="tagline">YOUR PERSONAL SPACE</div>
+<nav class="nav">
+<div class="nav-label">WORKSPACE</div>
+<button class="active" data-page="dashboard"><span class="ico">⌂</span>Início</button><button data-page="tasks"><span class="ico">☑</span>Tarefas</button><button data-page="habits"><span class="ico">◷</span>Hábitos</button><button data-page="calendar"><span class="ico">▦</span>Calendário</button><button data-page="routine"><span class="ico">☀</span>Rotina</button>
+<div class="nav-label">PERSONAL</div><button data-page="study"><span class="ico">▤</span>Estudos</button><button data-page="projects"><span class="ico">◇</span>Projetos</button><button data-page="goals"><span class="ico">◎</span>Metas</button>
+<div class="nav-label">PROGRESS</div><button data-page="achievements"><span class="ico">✧</span>Conquistas</button><button data-page="stats"><span class="ico">▥</span>Estatísticas</button><button data-page="settings"><span class="ico">⚙</span>Config.</button>
+</nav><div class="side-note"><b>Meu DAYFLOW</b><span>Pequenos passos, grandes mudanças.</span></div></aside>
+<main class="main"><header class="topbar"><small id="topDate"></small><span class="xp" id="topXP">✦ 0 XP</span></header><div class="content">
+<section class="page active" id="page-dashboard"><div class="page-head"><div><div class="eyebrow">YOUR PERSONAL SPACE</div><h1>Seu dia, no seu ritmo.</h1><p class="subtitle">Organize sua vida e avance um passo de cada vez.</p></div></div>
+<div class="grid stats-grid"><div class="card"><div class="stat-label">Tarefas concluídas</div><div class="stat-value" id="dashTasks">0/0</div><div class="stat-foot">Tarefas realizadas</div></div><div class="card"><div class="stat-label">Hábitos de hoje</div><div class="stat-value" id="dashHabits">0/0</div><div class="stat-foot">Hábitos realizados</div></div><div class="card"><div class="stat-label">Projetos ativos</div><div class="stat-value" id="dashProjects">0</div><div class="stat-foot">Em andamento</div></div><div class="card"><div class="stat-label">Tempo de estudo</div><div class="stat-value" id="dashStudy">0h</div><div class="stat-foot">Tempo registrado</div></div></div>
+<div class="card level-card" style="margin-bottom:16px"><div class="card-head"><h2>Sua evolução</h2><span class="badge" id="dashLevel">Nível 1</span></div><div class="level-number" id="dashXP">0 XP</div><p>Continue realizando suas atividades para evoluir.</p><div class="track"><div class="fill" id="levelProgress"></div></div><p id="nextLevel" style="margin:8px 0 0">0 / 100 XP para o próximo nível</p></div>
+<div class="grid dashboard-grid"><div class="card"><div class="card-head"><h2>Minhas tarefas</h2><button class="btn-light" onclick="showPage('tasks')">Ver todas</button></div><div class="list" id="dashTaskList"></div></div><div class="card"><div class="card-head"><h2>Hábitos de hoje</h2><button class="btn-light" onclick="showPage('habits')">Ver todos</button></div><div class="list" id="dashHabitList"></div></div></div>
+</section>
+<section class="page" id="page-tasks"><div class="page-head"><div><div class="eyebrow">GET THINGS DONE</div><h1>Tarefas</h1><p class="subtitle">Tire as ideias da cabeça e coloque seus planos em prática.</p></div></div><div class="card"><h2>Adicionar tarefa</h2><form class="form-row" id="taskForm"><input class="field grow" id="taskName" placeholder="O que você precisa fazer?" required><input class="field" id="taskDate" type="date"><select class="field" id="taskPriority"><option value="Normal">Normal</option><option value="Alta">Alta</option><option value="Baixa">Baixa</option></select><button class="btn">Adicionar</button></form><div class="card-head"><h2>Minha lista</h2><span class="badge" id="taskCount">0 tarefas</span></div><div class="list" id="taskList"></div></div></section>
+<section class="page" id="page-habits"><div class="page-head"><div><div class="eyebrow">BUILD YOUR ROUTINE</div><h1>Hábitos</h1><p class="subtitle">Pequenas ações repetidas fazem diferença.</p></div></div><div class="card"><h2>Novo hábito</h2><form class="form-row" id="habitForm"><input class="field grow" id="habitName" placeholder="Ex.: Ler 15 minutos" required><button class="btn">Adicionar hábito</button></form><div class="card-head"><h2>Hábitos diários</h2><span class="badge" id="habitCount">0 hábitos</span></div><div class="list" id="habitList"></div></div></section>
+<section class="page" id="page-calendar"><div class="page-head"><div><div class="eyebrow">PLAN YOUR TIME</div><h1>Calendário</h1><p class="subtitle">Visualize suas tarefas por data.</p></div></div><div class="card"><div class="card-head"><div class="month-controls"><button onclick="changeMonth(-1)">‹</button><h2 id="monthName">Mês</h2><button onclick="changeMonth(1)">›</button></div><button class="btn-light" onclick="goToday()">Hoje</button></div><div class="calendar" id="calendarGrid"></div><hr><h3 id="selectedDateTitle">Atividades</h3><div class="list" id="selectedDateTasks"></div></div></section>
+<section class="page" id="page-routine"><div class="page-head"><div><div class="eyebrow">DAILY FLOW</div><h1>Minha rotina</h1><p class="subtitle">Organize suas atividades por horário.</p></div></div><div class="card"><h2>Adicionar atividade</h2><form class="form-row" id="routineForm"><input class="field" id="routineTime" type="time" required><input class="field grow" id="routineName" placeholder="Atividade..." required><button class="btn">Adicionar</button></form><div class="list" id="routineList"></div></div></section>
+<section class="page" id="page-study"><div class="page-head"><div><div class="eyebrow">LEARN AND GROW</div><h1>Estudos</h1><p class="subtitle">Acompanhe suas matérias e seu tempo de dedicação.</p></div></div><div class="grid two-col"><div class="card"><h2>Registrar sessão</h2><form id="studyForm"><input class="field full" id="studySubject" placeholder="Matéria ou assunto" required><input class="field full" id="studyMinutes" type="number" min="1" max="1440" placeholder="Tempo em minutos" required><button class="btn">Registrar estudo</button></form><p class="note" style="margin-top:12px">Cada sessão registrada concede XP de acordo com o tempo dedicado.</p></div><div class="card"><div class="stat-label">TEMPO TOTAL REGISTRADO</div><div class="stat-value" id="studyTotal">0h</div><p class="note">Seu tempo de aprendizagem acumulado.</p></div></div><div class="card" style="margin-top:16px"><h2>Histórico de estudos</h2><div class="list" id="studyList"></div></div></section>
+<section class="page" id="page-projects"><div class="page-head"><div><div class="eyebrow">MAKE IT HAPPEN</div><h1>Projetos</h1><p class="subtitle">Acompanhe suas ideias do começo ao fim.</p></div></div><div class="card"><h2>Novo projeto</h2><form class="form-row" id="projectForm"><input class="field grow" id="projectName" placeholder="Nome do projeto" required><button class="btn">Criar projeto</button></form><div class="grid two-col" id="projectList"></div></div></section>
+<section class="page" id="page-goals"><div class="page-head"><div><div class="eyebrow">DREAM AND PLAN</div><h1>Metas</h1><p class="subtitle">Defina objetivos e acompanhe seu progresso.</p></div></div><div class="card"><h2>Nova meta</h2><form class="form-row" id="goalForm"><input class="field grow" id="goalName" placeholder="Qual é sua meta?" required><input class="field" id="goalDate" type="date"><button class="btn">Adicionar meta</button></form><div class="list" id="goalList"></div></div></section>
+<section class="page" id="page-achievements"><div class="page-head"><div><div class="eyebrow">KEEP GOING</div><h1>Conquistas</h1><p class="subtitle">Marcos alcançados durante sua jornada.</p></div></div><div class="grid three-col" id="achievementList"></div></section>
+<section class="page" id="page-stats"><div class="page-head"><div><div class="eyebrow">YOUR PROGRESS</div><h1>Estatísticas</h1><p class="subtitle">Veja o que você já realizou.</p></div></div><div class="grid stats-grid"><div class="card"><div class="stat-label">XP ACUMULADO</div><div class="stat-value" id="statXP">0</div></div><div class="card"><div class="stat-label">TAREFAS CONCLUÍDAS</div><div class="stat-value" id="statTasks">0</div></div><div class="card"><div class="stat-label">HÁBITOS CADASTRADOS</div><div class="stat-value" id="statHabits">0</div></div><div class="card"><div class="stat-label">SESSÕES DE ESTUDO</div><div class="stat-value" id="statSessions">0</div></div></div><div class="card"><h2>Resumo das atividades</h2><div class="chart" id="statsChart"></div></div></section>
+<section class="page" id="page-settings"><div class="page-head"><div><div class="eyebrow">MAKE IT YOURS</div><h1>Configurações</h1><p class="subtitle">Gerencie seus dados e suas preferências.</p></div></div><div class="card"><h2>Backup dos seus dados</h2><p class="note" style="margin-bottom:14px">Exporte seus dados para guardar uma cópia ou importe um backup anterior.</p><div class="form-row"><button class="btn" onclick="exportData()">Exportar backup</button><label class="btn-light" style="cursor:pointer">Importar backup<input type="file" accept="application/json" id="importFile" hidden></label></div><hr><h2>Dados do aplicativo</h2><p class="note" style="margin-bottom:14px">Os dados ficam salvos neste navegador. Limpar os dados não pode ser desfeito.</p><button class="btn btn-danger" onclick="clearData()">Apagar todos os dados</button></div></section>
+</div></main></div>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const dateKey=d=>{const x=new Date(d);return [x.getFullYear(),String(x.getMonth()+1).padStart(2,'0'),String(x.getDate()).padStart(2,'0')].join('-')};
+const today=()=>dateKey(new Date());
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+const defaults={tasks:[],habits:[],routine:[],studies:[],projects:[],goals:[],xp:0};
+let data;
+try{const saved=JSON.parse(localStorage.getItem('dayflow_data')||'{}');data={...defaults,...saved};for(const k of Object.keys(defaults))if(!Array.isArray(defaults[k])&&typeof data[k]!==typeof defaults[k])data[k]=defaults[k];}catch(e){data={...defaults};}
+let calendarDate=new Date(),selectedDate=today();
+function save(){try{localStorage.setItem('dayflow_data',JSON.stringify(data))}catch(e){alert('Não foi possível salvar os dados neste navegador.')}}
+function xp(n){data.xp=Math.max(0,data.xp+n);save()}
+function level(){return Math.floor(data.xp/100)+1}
+function safe(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function showPage(name){document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id==='page-'+name));document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===name));if(name==='calendar')renderCalendar();window.scrollTo(0,0)}
+document.querySelectorAll('.nav button').forEach(b=>b.addEventListener('click',()=>showPage(b.dataset.page)));
+function el(tag,txt,cls){const n=document.createElement(tag);n.textContent=txt;if(cls)n.className=cls;return n}
+function removeBtn(fn){const b=el('button','×','icon-btn');b.title='Excluir';b.onclick=fn;return b}
+function row(list,nodes){const r=document.createElement('div');r.className='item';nodes.forEach(n=>r.appendChild(n));list.appendChild(r)}
+function empty(list,msg){list.innerHTML='';list.appendChild(el('div',msg,'empty'))}
+function toggleTask(id){const t=data.tasks.find(x=>x.id===id);if(!t)return;t.done=!t.done;if(t.done)xp(10);else xp(-10);renderAll()}
+function renderTasks(){const list=$('taskList');list.innerHTML='';$('taskCount').textContent=data.tasks.length+' tarefas';if(!data.tasks.length)empty(list,'Você ainda não tem tarefas.');data.tasks.forEach(t=>{const c=document.createElement('input');c.type='checkbox';c.className='check';c.checked=t.done;c.onchange=()=>toggleTask(t.id);const title=el('span',t.name,'grow'+(t.done?' done':''));const meta=el('small',(t.date?new Date(t.date+'T12:00:00').toLocaleDateString('pt-BR')+' · ':'')+t.priority,'muted');row(list,[c,title,meta,removeBtn(()=>{data.tasks=data.tasks.filter(x=>x.id!==t.id);renderAll()})])})}
+function renderHabits(){const list=$('habitList');list.innerHTML='';$('habitCount').textContent=data.habits.length+' hábitos';if(!data.habits.length)empty(list,'Adicione seu primeiro hábito.');data.habits.forEach(h=>{const c=document.createElement('input');c.type='checkbox';c.className='check';c.checked=h.lastDone===today();c.onchange=()=>{if(c.checked){h.lastDone=today();xp(5)}else{h.lastDone='';xp(-5)}renderAll()};row(list,[c,el('span',h.name,'grow'+(c.checked?' done':'')),el('span',c.checked?'Feito hoje':'Diário','badge'),removeBtn(()=>{data.habits=data.habits.filter(x=>x.id!==h.id);renderAll()})])})}
+function renderRoutine(){const list=$('routineList');list.innerHTML='';if(!data.routine.length)empty(list,'Sua rotina ainda está vazia.');[...data.routine].sort((a,b)=>a.time.localeCompare(b.time)).forEach(r=>row(list,[el('strong',r.time),el('span',r.name,'grow'),removeBtn(()=>{data.routine=data.routine.filter(x=>x.id!==r.id);renderAll()})]))}
+function renderStudies(){const list=$('studyList');list.innerHTML='';const total=data.studies.reduce((s,x)=>s+x.minutes,0);$('studyTotal').textContent=(total/60).toFixed(1)+'h';if(!data.studies.length)empty(list,'Nenhuma sessão registrada.');data.studies.slice().reverse().forEach(s=>row(list,[el('span',s.subject,'grow'),el('span',s.minutes+' min','badge'),el('small',s.date,'muted'),removeBtn(()=>{data.studies=data.studies.filter(x=>x.id!==s.id);xp(-Math.max(1,Math.floor(s.minutes/10)));renderAll()})]))}
+function renderProjects(){const list=$('projectList');list.innerHTML='';if(!data.projects.length){empty(list,'Nenhum projeto criado.');return}data.projects.forEach(p=>{const card=document.createElement('div');card.className='card';card.style.marginTop='8px';const head=document.createElement('div');head.className='card-head';head.append(el('strong',p.name),removeBtn(()=>{data.projects=data.projects.filter(x=>x.id!==p.id);renderAll()}));const range=document.createElement('input');range.type='range';range.min=0;range.max=100;range.value=p.progress;range.style.width='100%';range.oninput=()=>{p.progress=Number(range.value);label.textContent=p.progress+'%';save();renderDashboard()};const label=el('p',p.progress+'% concluído','note');card.append(head,range,label);list.appendChild(card)})}
+function renderGoals(){const list=$('goalList');list.innerHTML='';if(!data.goals.length)empty(list,'Você ainda não definiu metas.');data.goals.forEach(g=>{const c=document.createElement('input');c.type='checkbox';c.className='check';c.checked=g.done;c.onchange=()=>{g.done=c.checked;if(g.done)xp(20);else xp(-20);renderAll()};row(list,[c,el('span',g.name,'grow'+(g.done?' done':'')),el('small',g.date?'Até '+new Date(g.date+'T12:00:00').toLocaleDateString('pt-BR'):'Sem prazo','muted'),removeBtn(()=>{data.goals=data.goals.filter(x=>x.id!==g.id);renderAll()})])})}
+function renderCalendar(){const grid=$('calendarGrid');grid.innerHTML='';const y=calendarDate.getFullYear(),m=calendarDate.getMonth();$('monthName').textContent=new Date(y,m,1).toLocaleDateString('pt-BR',{month:'long',year:'numeric'});['Dom','Seg','Ter','Qua','Qui','Sex','Sáb'].forEach(d=>grid.append(el('div',d,'cal-name')));const first=new Date(y,m,1).getDay(),count=new Date(y,m+1,0).getDate();for(let i=0;i<first;i++)grid.append(document.createElement('div'));for(let d=1;d<=count;d++){const date=dateKey(new Date(y,m,d)),cell=el('div',String(d),'cal-cell'+(date===today()?' today':'')+(date===selectedDate?' selected':''));const n=data.tasks.filter(t=>t.date===date).length;if(n)cell.append(el('small',n+' tarefa(s)'));cell.onclick=()=>{selectedDate=date;renderCalendar()};grid.append(cell)}$('selectedDateTitle').textContent='Atividades — '+new Date(selectedDate+'T12:00:00').toLocaleDateString('pt-BR');const list=$('selectedDateTasks');list.innerHTML='';const found=data.tasks.filter(t=>t.date===selectedDate);if(!found.length)empty(list,'Nenhuma tarefa nessa data.');found.forEach(t=>row(list,[el('span',t.name,'grow'+(t.done?' done':'')),el('span',t.done?'Concluída':'Pendente','badge')]))}
+function changeMonth(n){calendarDate.setMonth(calendarDate.getMonth()+n);renderCalendar()}
+function goToday(){calendarDate=new Date();selectedDate=today();renderCalendar()}
+const achievements=[['🌱','Primeiro passo','Crie sua primeira tarefa',()=>data.tasks.length>0],['☑️','Organização','Conclua 5 tarefas',()=>data.tasks.filter(t=>t.done).length>=5],['🌿','Constância','Crie 3 hábitos',()=>data.habits.length>=3],['📚','Aprendiz','Registre um estudo',()=>data.studies.length>0],['✨','Experiência','Acumule 100 XP',()=>data.xp>=100],['🏆','Evolução','Alcance o nível 5',()=>level()>=5],['🎯','Planejamento','Crie uma meta',()=>data.goals.length>0],['💡','Criatividade','Crie um projeto',()=>data.projects.length>0],['📖','Dedicação','Registre 5 estudos',()=>data.studies.length>=5]];
+function renderAchievements(){const list=$('achievementList');list.innerHTML='';achievements.forEach(a=>{const ok=a[3](),card=document.createElement('div');card.className='achievement'+(ok?'':' locked');card.append(el('div',a[0],'medal'),el('strong',a[1]),el('p',ok?'Conquista desbloqueada':a[2]));list.append(card)})}
+function renderStats(){$('statXP').textContent=data.xp;$('statTasks').textContent=data.tasks.filter(t=>t.done).length;$('statHabits').textContent=data.habits.length;$('statSessions').textContent=data.studies.length;const chart=$('statsChart');chart.innerHTML='';const vals=[['Tarefas',data.tasks.filter(t=>t.done).length],['Hábitos',data.habits.filter(h=>h.lastDone===today()).length],['Estudos',data.studies.length],['Projetos',data.projects.length],['Metas',data.goals.length]],max=Math.max(1,...vals.map(v=>v[1]));vals.forEach(v=>{const item=el('div','','bar-item'),bar=el('div','','bar');bar.style.height=(v[1]/max*100)+'%';item.append(bar,el('small',v[0]));chart.append(item)})}
+function renderDashboard(){const done=data.tasks.filter(t=>t.done).length,hab=data.habits.filter(h=>h.lastDone===today()).length,mins=data.studies.reduce((s,x)=>s+x.minutes,0);$('dashTasks').textContent=done+'/'+data.tasks.length;$('dashHabits').textContent=hab+'/'+data.habits.length;$('dashProjects').textContent=data.projects.filter(p=>p.progress<100).length;$('dashStudy').textContent=(mins/60).toFixed(1)+'h';$('dashXP').textContent=data.xp+' XP';$('dashLevel').textContent='Nível '+level();$('levelProgress').style.width=(data.xp%100)+'%';$('nextLevel').textContent=(data.xp%100)+' / 100 XP para o próximo nível';$('topXP').textContent='✦ '+data.xp+' XP';const tasks=$('dashTaskList');tasks.innerHTML='';const pending=data.tasks.filter(t=>!t.done).slice(0,5);if(!pending.length)empty(tasks,'Nenhuma tarefa pendente.');pending.forEach(t=>row(tasks,[el('span',t.name,'grow'),el('span',t.priority,'badge')]));const habits=$('dashHabitList');habits.innerHTML='';if(!data.habits.length)empty(habits,'Nenhum hábito cadastrado.');data.habits.slice(0,5).forEach(h=>row(habits,[el('span',h.name,'grow'),el('span',h.lastDone===today()?'Feito':'Pendente','badge')]))}
+function renderAll(){save();renderDashboard();renderTasks();renderHabits();renderRoutine();renderStudies();renderProjects();renderGoals();renderAchievements();renderStats();if($('page-calendar').classList.contains('active'))renderCalendar()}
+$('taskForm').addEventListener('submit',e=>{e.preventDefault();const name=$('taskName').value.trim();if(!name)return;data.tasks.push({id:uid(),name,date:$('taskDate').value||today(),priority:$('taskPriority').value,done:false});$('taskForm').reset();renderAll()});
+$('habitForm').addEventListener('submit',e=>{e.preventDefault();const name=$('habitName').value.trim();if(!name)return;data.habits.push({id:uid(),name,lastDone:''});$('habitForm').reset();renderAll()});
+$('routineForm').addEventListener('submit',e=>{e.preventDefault();data.routine.push({id:uid(),time:$('routineTime').value,name:$('routineName').value.trim()});$('routineForm').reset();renderAll()});
+$('studyForm').addEventListener('submit',e=>{e.preventDefault();const subject=$('studySubject').value.trim(),minutes=Number($('studyMinutes').value);if(!subject||!Number.isFinite(minutes)||minutes<1)return;data.studies.push({id:uid(),subject,minutes,date:today()});xp(Math.max(1,Math.floor(minutes/10)));$('studyForm').reset();renderAll()});
+$('projectForm').addEventListener('submit',e=>{e.preventDefault();const name=$('projectName').value.trim();if(!name)return;data.projects.push({id:uid(),name,progress:0});$('projectForm').reset();renderAll()});
+$('goalForm').addEventListener('submit',e=>{e.preventDefault();const name=$('goalName').value.trim();if(!name)return;data.goals.push({id:uid(),name,date:$('goalDate').value,done:false});$('goalForm').reset();renderAll()});
+function exportData(){const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='dayflow-backup.json';a.click();URL.revokeObjectURL(url)}
+$('importFile').addEventListener('change',async e=>{const file=e.target.files[0];if(!file)return;try{const obj=JSON.parse(await file.text());if(!obj||!Array.isArray(obj.tasks)||!Array.isArray(obj.habits))throw Error();data={...defaults,...obj};renderAll();alert('Backup importado com sucesso!')}catch(err){alert('Não foi possível importar esse arquivo.')}e.target.value=''});
+function clearData(){if(!confirm('Tem certeza de que deseja apagar todos os dados do DAYFLOW?'))return;data={...defaults};renderAll()}
+$('topDate').textContent=new Date().toLocaleDateString('pt-BR',{weekday:'long',day:'numeric',month:'long'});renderAll();
+</script>
+</body>
+</html>
