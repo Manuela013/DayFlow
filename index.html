@@ -11,10 +11,39 @@ body{font-family:Inter,Arial,sans-serif;background:var(--bg);color:var(--ink);mi
 button,input,select,textarea{font:inherit}
 button{cursor:pointer;border:0}
 .app{min-height:100vh}
-.sidebar{position:fixed;inset:0 auto 0 0;width:238px;background:var(--paper);border-right:1px solid var(--line);padding:28px 17px;display:flex;flex-direction:column;z-index:5}
-.logo{font-size:23px;font-weight:900;letter-spacing:2px}
-.logo span{color:var(--green)}
-.tagline{font-size:9px;letter-spacing:2px;color:var(--muted);margin:6px 0 34px}
+.sidebar{
+  position:fixed;
+  inset:0 auto 0 0;
+  width:238px;
+  background:var(--paper);
+  border-right:1px solid var(--line);
+  padding:28px 17px;
+  display:flex;
+  flex-direction:column;
+  z-index:5;
+  height:100vh;
+  height:100dvh;
+  overflow-y:auto;
+  overflow-x:hidden;
+  scrollbar-width:thin;
+  scrollbar-color:#c5cfb9 transparent;
+}
+
+.nav{
+  flex:1;
+  min-height:auto;
+  overflow:visible;
+  padding-bottom:20px;
+}
+
+.sidebar::-webkit-scrollbar{
+  width:5px;
+}
+
+.sidebar::-webkit-scrollbar-thumb{
+  background:#c5cfb9;
+  border-radius:10px;
+}
 .nav-label{font-size:9px;letter-spacing:1.7px;color:#a1a397;margin:18px 10px 8px}
 .nav button{width:100%;padding:11px 12px;text-align:left;background:transparent;color:#74796f;border-radius:9px;margin:2px 0;font-size:12px;display:flex;align-items:center;gap:12px}
 .nav button:hover,.nav button.active{background:var(--pale);color:#46513f;font-weight:700}
